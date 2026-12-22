@@ -1,0 +1,16 @@
+export default {
+  past: 'Most recent',
+  places: '{n} places',
+  deadline: 'Ask by {date}',
+  localTime: '{times}, local time',
+  online: 'Online',
+  emptyTitle: 'The next one is announced soon',
+  emptyText: 'Leave your email and we will tell you first.',
+  email: 'Your email',
+  send: 'Tell me first',
+  sending: 'Sending…',
+  sentTitle: 'You are on the list.',
+  sentText: 'We will write as soon as it is announced.',
+  failed: 'That did not go through. Please try again in a moment.',
+  required: '',
+}

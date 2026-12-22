@@ -1,0 +1,47 @@
+{
+  "name": "@proximify/components",
+  "version": "0.1.0",
+  "description": "A component library for Uniweb foundations, with a design of its own: thirty section types ready to offer, and the components they are built from.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css",
+    "./components/*": "./components/*",
+    "./sections/*": "./sections/*",
+    "./utils/*": "./utils/*"
+  },
+  "scripts": {
+    "test": "node --test tests/readme.test.mjs"
+  },
+  "files": [
+    "index.js",
+    "styles.css",
+    "sections",
+    "components",
+    "utils"
+  ],
+  "keywords": [
+    "uniweb",
+    "component-library",
+    "components",
+    "react",
+    "tailwindcss"
+  ],
+  "author": "Proximify",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Proximify/components.git"
+  },
+  "homepage": "https://github.com/Proximify/components#readme",
+  "peerDependencies": {
+    "@uniweb/core": "^1.6.29",
+    "@uniweb/kit": "^1.8.9",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@uniweb/core": "workspace:*",
+    "@uniweb/kit": "workspace:*"
+  }
+}

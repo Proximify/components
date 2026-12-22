@@ -1,0 +1,626 @@
+/* Tailwind reads this library's files wherever it is installed: each foundation that uses it imports this stylesheet. */
+@source "./**/*.{js,jsx}";
+
+/*
+ * The vocabulary the section types share. Every colour is a theme token (text-heading, bg-section,
+ * var(--link) …) or a shade of the theme's palette, so a section follows its context from light to
+ * dark and a site's theme.yml decides every colour. What the tokens cannot say lives here: the
+ * glow, the condensed headline, the soft or square corners, the light bar.
+ */
+
+@theme inline {
+  --font-display: var(--font-heading);
+  --breakpoint-xs: 26rem;
+}
+
+/* ─── The page's sizes ─────────────────────────────────────────────────────────
+ * A foundation declares these four in its main.js (index.js here has them, in `vars`), and a site sets
+ * them in its theme.yml. They are given here for a foundation that declares none, where a section's
+ * words would otherwise touch the edge of the screen. In Tailwind's first layer and with no weight, so
+ * whatever a foundation or a site sets wins, in a stylesheet or in `@theme` too.
+ */
+@layer theme {
+  :where(:root) {
+    --page-width: 76rem;
+    --page-gutter: clamp(1.25rem, 5vw, 3rem);
+    --band-space: clamp(3.5rem, 8vw, 7rem);
+    --header-height: 4.5rem;
+  }
+}
+
+/* ─── A foundation's own design ────────────────────────────────────────────────
+ * The library has a design of its own, and a foundation draws its sections in another by setting the
+ * values below in its own stylesheet, on `:root`. Each has a fallback where it is read, the library's
+ * own, so a foundation that sets none is drawn in the library's design. They are the foundation's,
+ * never a site's: a site moves the look with the standard look variables (House style, below), which
+ * multiply or add to whatever the foundation set.
+ *
+ *   --fit-heading-weight     700    the headings: an opening's, a section's, a figure, a large numeral
+ *   --fit-title-weight       600    a title: an entry's, a card's, a person's name
+ *   --fit-quote-weight       500    a line in someone's words, set large
+ *   --fit-brand-weight       the heading weight   the name in the header and the footer
+ *   --fit-heading-tracking   1      a factor on the headings' letter-spacing, which suits capitals:
+ *                                   0 for headings set as written
+ *   --fit-heading-leading    0      added to the headings' line-height, which suits capitals
+ *   --fit-display-size, --fit-display-page-size, --fit-headline-size, --fit-title-size,
+ *   --fit-record-title-size         the headings' sizes, before the site's `type-headings`
+ *   --fit-control-font       the heading face   buttons, the menu's links, tabs, the next step
+ *   --fit-control-weight     600
+ *   --fit-control-scale      1      a factor on their sizes
+ *   --fit-control-letters    0em    a length added to their letter-spacing
+ *   --fit-control-case       the headings' case
+ *   --fit-button-height      3.1rem
+ *   --fit-label-weight       700    a small label over a heading, a group's name
+ *   --fit-label-size         0.78rem
+ *   --fit-eyebrow-rule       none   a short rule before a section's label: `inline-block` draws it
+ *   --fit-eyebrow-rule-width 1.5rem
+ *   --fit-bar                block  the light bar under a heading: `none` leaves it out
+ *   --fit-edge               block  the light along a card's top: `none` leaves it out
+ *   --fit-numerals           decimal-leading-zero   the counter style of a numbered index (Points' index)
+ *   --fit-numeral-style      normal  their font-style
+ *   --fit-corners            1      a factor on the library's corners, under the site's `shape`
+ *   --fit-shadows            1      a factor on the library's shadows, under the site's `depth`
+ *   --fit-chip-font          the body face   a chip: one choice among a few, such as a filter
+ *   --fit-chip-weight        700
+ *   --fit-chip-size          0.875rem
+ *   --fit-chip-letters       as around it    its letter-spacing
+ *   --fit-chip-case          none   its case
+ *   --fit-chip-height        2.6rem
+ *   --fit-chip-on-fill       the heading colour   the chosen chip's fill: `transparent` for none
+ *   --fit-chip-on-line       the heading colour   its border
+ *   --fit-chip-on-ink        the section colour   its words
+ *   --fit-tag-weight         700    a tag: a keyword, a status
+ *   --fit-tag-size           0.72rem
+ *   --fit-tag-letters        0.14em
+ *   --fit-tag-ink            the body colour
+ *   --fit-field-border       2px    a field's border
+ *   --fit-field-height       3.1rem
+ *   --fit-field-pad          0.7rem  the room above and below its words, which stay at 1rem: a
+ *                                   phone zooms into a field set smaller
+ *   --fit-monogram-fill      two lights on the card colour   behind a person's initials, where
+ *                                   there is no portrait: a colour, such as `var(--card)`, for none
+ *   --fit-measure            none   how wide a paragraph may run: a lede, copy, small print, rich text.
+ *                                   In `em`, as `34em`, so a line keeps about as many characters at
+ *                                   every size, and a web font arriving moves nothing (a `ch` follows
+ *                                   the font's own glyphs). A width a section sets itself still wins.
+ *   --fit-text               1      a multiple of the text's sizes: a lede, copy and small print.
+ *
+ * Two marks carry a class a foundation may hide, and the library draws no rule for either: the arrow
+ * after an action that says where a link leads (`.fit-arrow`), and the dot between an entry's kind and
+ * its date (`.fit-join`), whose room stays when it is hidden with `visibility: hidden`.
+ *
+ * A colour is the context's: set one on the class that reads it, as `.fit-tag { --fit-tag-ink:
+ * var(--subtle) }`, so each section's context gives its own. Set on `:root`, the page's would hold in
+ * every section, a dark one's included.
+ *
+ * Tailwind's own corners and shadows, which some sections use, follow the foundation's `@theme`
+ * (kit's looks.css declares them `default`, so a foundation's own wins).
+ */
+
+/* ─── House style ──────────────────────────────────────────────────────────────
+ * Plain values a site sets in theme.yml `vars:` (index.js has their declarations, for a foundation's
+ * main.js), read here and nowhere else. Worked out on the page's root and again on each section's
+ * element (its id starts `section-`, core's one rule), so a section that sets the foundation's variables
+ * for itself (its `theme: { vars: … }`) gets its own spacing, corners, glow and lights, and one that
+ * sets none gets the page's.
+ */
+:root,
+[id^="section-"] {
+  /* The standard look variables (@uniweb/schemas/looks), each a number with 1 the library's own design:
+     `shape` the corners, `space` the room around sections, `type-headings` the headings' sizes and
+     `type-lines` the body text's line height. */
+  --fit-radius: calc(var(--shape, 1) * var(--fit-corners, 1) * 0.625rem);
+  --fit-radius-sm: calc(var(--shape, 1) * var(--fit-corners, 1) * 0.375rem);
+  --fit-radius-button: calc(var(--shape, 1) * var(--fit-corners, 1) * 1rem);
+  --fit-glow: var(--glow, 1);
+  --fit-space: calc(var(--band-space) * var(--space, 1));
+  --fit-heading-case: var(--headings, uppercase);
+  --fit-portraits: var(--portraits, none);
+  --fit-motion: var(--motion, 1);
+  /* The theme's two lights, its primary and secondary colours: the bar under a heading, the edge
+     along a card's top, and the glow on a dark section. */
+  --fit-light-a: var(--primary-500);
+  --fit-light-b: var(--secondary-500);
+  /* The same lights for a light or a medium section, lifted where they are dark (below). Where a
+     browser has no relative colour, the palette's 100 shades, light in every theme. */
+  --fit-lift-a: var(--primary-100);
+  --fit-lift-b: var(--secondary-100);
+}
+/* A light on a light section. A glow there darkens the section by as much as its colour is darker
+ * than the section, and tints it by as much as the colour has chroma. While the darkening stays
+ * within about 2.5 times the chroma it reads as light, as a light, vivid copper or violet does;
+ * past that it reads as a shadow, as a dark, quiet bottle green does. So a colour keeps its hue
+ * and its chroma, and its lightness is lifted to at least 0.95 (about a light section's) less 2.5
+ * times its chroma: a colour already that light is left as it is, a bottle green rises to a pale
+ * mint, and a grey, with nothing to glow with, rises to about the section's own lightness. */
+@supports (color: oklch(from red max(l, 0.95 - 2.5 * c) c h)) {
+  :root,
+  [id^="section-"] {
+    --fit-lift-a: oklch(from var(--primary-500) max(l, 0.95 - 2.5 * c) c h);
+    --fit-lift-b: oklch(from var(--secondary-500) max(l, 0.95 - 2.5 * c) c h);
+  }
+}
+
+/* The glow's own lights: the theme's colours in a dark place, where they read as light, and their
+ * lifted ones in a light place. A place is dark by the theme's own rules: the page in the dark
+ * scheme (`.scheme-dark`, which the page's pre-paint script writes whenever it is dark, a dark system
+ * included), unless the section is on a surface of its own: light and dark keep theirs in either
+ * scheme, and medium takes the page's (its dark version under the dark scheme).
+ * A light-only site's page carries no scheme class at all, so the system's preference can't be read
+ * here: it would mark such a page dark. Outside any layer, as the theme's context classes are. */
+:root, .context-light, .context-medium {
+  --fit-glow-a: var(--fit-lift-a);
+  --fit-glow-b: var(--fit-lift-b);
+}
+.scheme-dark, .context-dark, .scheme-dark .context-medium {
+  --fit-glow-a: var(--fit-light-a);
+  --fit-glow-b: var(--fit-light-b);
+}
+
+/* A picture's two versions (utils/content.js `picturesOf`, components/Versions.jsx): the dark one in
+ * a dark place, by the glow's rule above, and the other everywhere else. Two inherited values, so
+ * the nearest surface decides, and a rule that switches only `display`, here outside any layer so it
+ * holds over the picture's own classes. A site's own surface (theme.yml `contexts`) takes the place
+ * around it, as one with a dark version does under the dark scheme; one without keeps its light
+ * version there, which can't be told from here. */
+:root, .context-light, .context-medium {
+  --fit-light-version: block;
+  --fit-dark-version: none;
+}
+.scheme-dark, .context-dark, .scheme-dark .context-medium {
+  --fit-light-version: none;
+  --fit-dark-version: block;
+}
+.fit-for-light { display: var(--fit-light-version, block); }
+.fit-for-dark { display: var(--fit-dark-version, none); }
+
+/* A small label on a heading (a group's name over its lines, a figure's name) keeps the label's
+ * face. The theme sets h1–h3 in the heading face outside any layer, which would beat the label's
+ * own rule in the components layer. */
+:is(h1, h2, h3).fit-label { font-family: var(--font-body); }
+
+@layer components {
+
+/* ─── Page frame ───────────────────────────────────────────────────────────────
+ * A section's band of space, the room above and below its content, is on its wrapper: the
+ * <section> the runtime draws, which a type names with `Type.className` (`fit-band`, or
+ * `fit-band-tight`). The page width stays inside the type (`fit-wrap`). A type keeps its band on
+ * its own box only where a static class cannot say it: its arrangements keep bands of their own
+ * (a printed menu, a finder's), its glow or picture fills the band (an opening, a closing band),
+ * or its opening pads itself under the header.
+ *
+ * Columns sets a section in a column by setting, on its cells, what the band and the width read:
+ * `--fit-band` (the band's height; Columns' is none), `--fit-width` (the page width; none, so the
+ * column's) and `--fit-gutter` (the page's side space; none). Every section inside reads them,
+ * wherever its band is. Its cells are `fit-cell` too (§ A titled text in a column). A layout that sets sections in a column of its own, as a documentation
+ * layout's text, sets them too, and `--fit-headline-size`, a headline's size before the site's
+ * `type-headings` moves it.
+ */
+
+.fit-wrap {
+  width: 100%;
+  max-width: var(--fit-width, calc(var(--page-width) + 2 * var(--page-gutter)));
+  margin-inline: auto;
+  padding-inline: var(--fit-gutter, var(--page-gutter));
+}
+.fit-band { padding-block: var(--fit-band, var(--fit-space)); }
+.fit-band-tight { padding-block: var(--fit-band, calc(var(--fit-space) * 0.6)); }
+/* A section that drew nothing — a form on a site that takes no submissions, a notice past its date —
+   takes no room, its band with it: nothing in its wrapper, or nothing over its background. */
+.fit-band:empty,
+.fit-band-tight:empty,
+.fit-band:has(> .background + div:empty),
+.fit-band-tight:has(> .background + div:empty) { padding-block: 0; }
+
+/* ─── Type ───────────────────────────────────────────────────────────────────── */
+
+/* How heavy the headings are and how tightly the large ones are set: the design's, with the standard
+ * `type-weight` and `type-letters` added where a site sets them (index.js `vars`;
+ * @uniweb/schemas/looks), a step of 100 to each weight and that many em to each letter-spacing. Read
+ * where each heading is, as `type-headings` is, so a section that sets them for itself has its own.
+ * Titles are a step lighter than the other headings, and the openings' a little tighter. */
+
+.fit-display,
+.fit-display-page,
+.fit-headline,
+.fit-title,
+.fit-figure {
+  font-family: var(--font-heading);
+  text-transform: var(--fit-heading-case);
+  color: var(--heading);
+}
+.fit-display {
+  font-weight: calc(var(--fit-heading-weight, 700) + var(--type-weight, 0));
+  font-size: calc(var(--fit-display-size, clamp(2.75rem, 9vw, 6.5rem)) * var(--type-headings, 1));
+  line-height: calc(0.92 + var(--fit-heading-leading, 0));
+  letter-spacing: calc(-0.01em * var(--fit-heading-tracking, 1) + var(--type-letters, 0) * 1em);
+}
+.fit-display-page {
+  font-weight: calc(var(--fit-heading-weight, 700) + var(--type-weight, 0));
+  font-size: calc(var(--fit-display-page-size, clamp(2.4rem, 6.6vw, 4.5rem)) * var(--type-headings, 1));
+  line-height: calc(0.96 + var(--fit-heading-leading, 0));
+  letter-spacing: calc(-0.005em * var(--fit-heading-tracking, 1) + var(--type-letters, 0) * 1em);
+}
+.fit-headline {
+  font-weight: calc(var(--fit-heading-weight, 700) + var(--type-weight, 0));
+  font-size: calc(var(--fit-headline-size, clamp(2rem, 4.6vw, 3.25rem)) * var(--type-headings, 1));
+  line-height: calc(1 + var(--fit-heading-leading, 0));
+  letter-spacing: calc(var(--type-letters, 0) * 1em);
+}
+.fit-title {
+  font-weight: calc(var(--fit-title-weight, 600) + var(--type-weight, 0));
+  font-size: calc(var(--fit-title-size, clamp(1.3rem, 2.2vw, 1.6rem)) * var(--type-headings, 1));
+  line-height: calc(1.1 + var(--fit-heading-leading, 0));
+  letter-spacing: calc(0.01em * var(--fit-heading-tracking, 1));
+}
+.fit-figure {
+  font-weight: calc(var(--fit-heading-weight, 700) + var(--type-weight, 0));
+  line-height: calc(0.85 + var(--fit-heading-leading, 0));
+  letter-spacing: calc(-0.02em * var(--fit-heading-tracking, 1));
+  white-space: nowrap;
+}
+/* Words an author marks [like this]{accent} take the colour of the light. */
+.fit-display [accent],
+.fit-display-page [accent],
+.fit-headline [accent],
+.fit-title [accent] { color: var(--link); }
+
+.fit-label {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: var(--fit-label-weight, 700);
+  font-size: var(--fit-label-size, 0.78rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+/* A section's label, over its heading (Words.jsx), may open on a short rule in its colour. */
+.fit-eyebrow::before {
+  content: "";
+  display: var(--fit-eyebrow-rule, none);
+  width: var(--fit-eyebrow-rule-width, 1.5rem);
+  height: 1px;
+  margin-inline-end: 0.75rem;
+  vertical-align: middle;
+  background: currentColor;
+}
+.fit-lede { font-size: calc(clamp(1.0625rem, 1.5vw, 1.25rem) * var(--fit-text, 1)); line-height: calc(1.6 * var(--type-lines, 1)); color: var(--body); }
+.fit-copy { font-size: calc(1.0625rem * var(--fit-text, 1)); line-height: calc(1.65 * var(--type-lines, 1)); color: var(--body); }
+.fit-small { font-size: calc(0.9375rem * var(--fit-text, 1)); line-height: calc(1.55 * var(--type-lines, 1)); color: var(--subtle); }
+/* A paragraph's measure: the section's width, until a foundation sets one. In this layer, so a
+   section's own `max-w-*` wins where it gives one. */
+.fit-lede, .fit-copy, .fit-small, .fit-rich { max-width: var(--fit-measure, none); }
+/* Words set straight in a centred box keep their block centred once it is narrower than the box. Only a
+   box's own children: deeper, a paragraph may be a row in a list or a figure's label, which the
+   section places itself. With no measure the block fills its box, and the margins come to nothing. */
+.text-center > :is(.fit-lede, .fit-copy, .fit-small, .fit-rich) { margin-inline: auto; }
+.fit-copy a, .fit-lede a, .fit-small a, .fit-rich a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+/* A link written out whole, such as an email or an address, breaks where it must rather than run past
+   the edge of a phone: it is one long word to the browser. */
+.fit-copy a, .fit-lede a, .fit-small a, .fit-rich a { overflow-wrap: anywhere; }
+.fit-copy a:hover, .fit-lede a:hover, .fit-small a:hover, .fit-rich a:hover { color: var(--link-hover); }
+.fit-rich ul { list-style: disc; padding-left: 1.25rem; }
+.fit-rich ol { list-style: decimal; padding-left: 1.25rem; }
+.fit-rich li { margin-top: 0.35rem; }
+.fit-rich strong { color: var(--heading); }
+
+/* ─── The light bar: the two lights of the theme, side by side ───────────────── */
+
+.fit-bar {
+  display: var(--fit-bar, block);
+  width: 4.5rem;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--fit-light-a), var(--fit-light-b));
+}
+.fit-edge { position: relative; }
+.fit-edge::before {
+  content: "";
+  display: var(--fit-edge, block);
+  position: absolute;
+  z-index: 1; /* above a picture at the top of the panel */
+  inset: 0 0 auto 0;
+  height: 3px;
+  border-radius: var(--fit-radius) var(--fit-radius) 0 0;
+  background: linear-gradient(90deg, var(--fit-light-a), var(--fit-light-b));
+}
+
+/* ─── The glow ──────────────────────────────────────────────────────────────────
+ * Radial gradients only, no blur filter (Safari repaints those on the main thread). Put
+ * .fit-glow on a positioned box and the light sits behind its content; -right and -floor move
+ * it. Its strength is the site's `glow` (0 to 1), and .fit-glow-breathe lets it breathe while
+ * the site's `motion` is 1 and the visitor has not asked for less. Its colours are the glow's
+ * own lights (`--fit-glow-a`, `-b`, above), lifted on a light section where they are dark.
+ */
+.fit-glow { position: relative; isolation: isolate; }
+.fit-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 75% at 10% 100%, color-mix(in oklch, var(--fit-glow-a) calc(50% * var(--fit-glow)), transparent), transparent 70%),
+    radial-gradient(45% 60% at 92% 6%, color-mix(in oklch, var(--fit-glow-b) calc(32% * var(--fit-glow)), transparent), transparent 72%);
+}
+.fit-glow-right::after {
+  background:
+    radial-gradient(55% 80% at 100% 60%, color-mix(in oklch, var(--fit-glow-a) calc(46% * var(--fit-glow)), transparent), transparent 70%),
+    radial-gradient(40% 50% at 0% 0%, color-mix(in oklch, var(--fit-glow-b) calc(24% * var(--fit-glow)), transparent), transparent 70%);
+}
+.fit-glow-floor::after {
+  background:
+    radial-gradient(70% 55% at 50% 108%, color-mix(in oklch, var(--fit-glow-a) calc(52% * var(--fit-glow)), transparent), transparent 72%),
+    radial-gradient(34% 30% at 50% 100%, color-mix(in oklch, var(--fit-glow-b) calc(30% * var(--fit-glow)), transparent), transparent 75%);
+}
+.fit-glow-soft::after { opacity: 0.55; }
+.fit-glow-none::after { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fit-glow-breathe::after { animation: fit-breathe 9s ease-in-out infinite alternate; }
+}
+@keyframes fit-breathe {
+  from { opacity: calc(1 - 0.32 * var(--fit-motion)); }
+  to   { opacity: 1; }
+}
+
+/* ─── Pictures ─────────────────────────────────────────────────────────────── */
+
+.fit-photo { position: relative; overflow: clip; background: var(--card); border-radius: var(--fit-radius); }
+.fit-photo > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.fit-photo-lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 50%, color-mix(in oklch, var(--section) 80%, transparent)),
+    radial-gradient(60% 60% at 0% 100%, color-mix(in oklch, var(--fit-glow-a) calc(34% * var(--fit-glow)), transparent), transparent 70%);
+}
+/* People's photos follow the site's `portraits` treatment. */
+.fit-person { filter: var(--fit-portraits); }
+
+/* A picture behind a section's words, fading into the section so the words read on it. */
+.fit-backdrop { position: absolute; inset: 0; z-index: -2; display: block; }
+.fit-backdrop > img { width: 100%; height: 100%; object-fit: cover; }
+.fit-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in oklch, var(--section) 92%, transparent) 0%, color-mix(in oklch, var(--section) 55%, transparent) 55%, color-mix(in oklch, var(--section) 18%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in oklch, var(--section) 45%, transparent) 0%, transparent 30%, transparent 60%, var(--section) 100%);
+}
+.fit-backdrop-even::after {
+  background:
+    linear-gradient(180deg, color-mix(in oklch, var(--section) 55%, transparent) 0%, color-mix(in oklch, var(--section) 70%, transparent) 60%, var(--section) 100%);
+}
+
+/* ─── Actions ──────────────────────────────────────────────────────────────────
+ * One action colour per context, the theme's primary; a quiet button is an outline of the
+ * heading colour. The corners follow the site's `corners`.
+ */
+.fit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: var(--fit-button-height, 3.1rem);
+  padding: 0.7rem 1.5rem;
+  font-family: var(--fit-control-font, var(--font-heading));
+  font-weight: var(--fit-control-weight, 600);
+  font-size: calc(1.0625rem * var(--fit-control-scale, 1));
+  letter-spacing: calc(0.06em + var(--fit-control-letters, 0em));
+  text-transform: var(--fit-control-case, var(--fit-heading-case));
+  text-decoration: none;
+  line-height: 1.1;
+  border: 2px solid transparent;
+  border-radius: var(--fit-radius-button);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fit-btn-action { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary-border, var(--primary)); }
+.fit-btn-action:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.fit-btn-quiet { background: transparent; color: var(--heading); border-color: color-mix(in oklch, var(--heading) 40%, transparent); }
+.fit-btn-quiet:hover { border-color: var(--heading); }
+.fit-btn-sm { min-height: calc(var(--fit-button-height, 3.1rem) - 0.5rem); padding: 0.45rem 1.05rem; font-size: calc(0.95rem * var(--fit-control-scale, 1)); }
+.fit-btn[disabled], .fit-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+/* A text link that reads as the next step. */
+.fit-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fit-control-font, var(--font-heading));
+  font-weight: var(--fit-control-weight, 600);
+  font-size: calc(1rem * var(--fit-control-scale, 1));
+  letter-spacing: calc(0.08em + var(--fit-control-letters, 0em));
+  text-transform: var(--fit-control-case, var(--fit-heading-case));
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 0.15rem;
+  /* A target a finger or a pointer can find: 24px at the least (WCAG 2.2, 2.5.8), which a
+     foundation's small capitals (`--fit-control-scale`) would otherwise take it under. */
+  min-height: 1.5rem;
+}
+.fit-go:hover { color: var(--link-hover); }
+/* A control set as text, in the face of the buttons: a link in the menu, a tab. Each sets its size
+   and its letter-spacing in `--fit-size` and `--fit-track`. */
+.fit-control {
+  font-family: var(--fit-control-font, var(--font-heading));
+  font-weight: var(--fit-control-weight, 600);
+  font-size: calc(var(--fit-size, 1rem) * var(--fit-control-scale, 1));
+  letter-spacing: calc(var(--fit-track, 0.06em) + var(--fit-control-letters, 0em));
+  text-transform: var(--fit-control-case, var(--fit-heading-case));
+}
+
+/* A control shows the pointer. Tailwind 4 gives a button the browser's default cursor, so a section's
+   menu, search and toggles read as text under the pointer; a control's own cursor (a utility, or
+   `.fit-btn[disabled]`'s) still wins. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+/* Visible focus everywhere, in the context's ring colour. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* ─── Surfaces ─────────────────────────────────────────────────────────────── */
+
+.fit-panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--fit-radius); }
+
+/* The shadows the library draws itself, as plain CSS, so the site's `depth` multiplies each one's size
+ * and darkness exactly (a standard look variable, index.js). At 1 each is what its Tailwind class drew. */
+.fit-shadow-lift {
+  --fit-lift: calc(var(--depth, 1) * var(--fit-shadows, 1));
+  box-shadow: 0 calc(24px * var(--fit-lift)) calc(60px * var(--fit-lift)) calc(-30px * var(--fit-lift))
+    color-mix(in oklch, var(--heading) calc(40% * var(--fit-lift)), transparent);
+}
+.fit-shadow-float {
+  --fit-lift: calc(var(--depth, 1) * var(--fit-shadows, 1));
+  box-shadow: 0 calc(10px * var(--fit-lift)) calc(28px * var(--fit-lift))
+    color-mix(in oklch, var(--heading) calc(18% * var(--fit-lift)), transparent);
+}
+.fit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-body);
+  font-weight: var(--fit-tag-weight, 700);
+  font-size: var(--fit-tag-size, 0.72rem);
+  letter-spacing: var(--fit-tag-letters, 0.14em);
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: var(--fit-radius-button);
+  color: var(--fit-tag-ink, var(--body));
+  white-space: nowrap;
+}
+.fit-tag-on { border-color: var(--link); color: var(--link); }
+.fit-tag-soft { border-color: color-mix(in oklch, var(--heading) 50%, transparent); color: var(--heading); }
+.fit-tag-solid { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+
+/* ─── Fields ───────────────────────────────────────────────────────────────── */
+
+.fit-field {
+  width: 100%;
+  min-height: var(--fit-field-height, 3.1rem);
+  padding: var(--fit-field-pad, 0.7rem) 0.95rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--heading);
+  /* oklab: white has no hue, and oklch then tints the mix (pink in Chromium) */
+  background: color-mix(in oklab, var(--section) 65%, var(--card));
+  border: var(--fit-field-border, 2px) solid color-mix(in oklch, var(--heading) 30%, transparent);
+  border-radius: var(--fit-radius-sm);
+}
+.fit-field::placeholder { color: var(--subtle); opacity: 1; }
+.fit-field:hover { border-color: color-mix(in oklch, var(--heading) 55%, transparent); }
+/* A list of choices opens on a click, like a button: it shows the hand (browsers default to the arrow). */
+select.fit-field { cursor: pointer; }
+.fit-field-label { display: block; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.9375rem; color: var(--heading); }
+
+/* ─── A numbered index ──────────────────────────────────────────────────────────
+ * Its entries are numbered here, in the counter style the foundation picks, so the list reads as
+ * numbered and its words hold no number (Points' `index`).
+ */
+.fit-index { counter-reset: fit-index; }
+.fit-index > li { counter-increment: fit-index; }
+.fit-numeral {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-style: var(--fit-numeral-style, normal);
+  line-height: 1.2;
+  color: var(--link);
+  font-variant-numeric: tabular-nums;
+}
+.fit-numeral::before { content: counter(fit-index, var(--fit-numerals, decimal-leading-zero)); }
+
+/* ─── Small things ─────────────────────────────────────────────────────────── */
+
+.fit-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.fit-monogram {
+  color: var(--heading);
+  background: var(
+    --fit-monogram-fill,
+    radial-gradient(circle at 30% 25%, color-mix(in oklch, var(--fit-glow-a) 60%, transparent), transparent 70%),
+    radial-gradient(circle at 75% 80%, color-mix(in oklch, var(--fit-glow-b) 40%, transparent), transparent 65%),
+    var(--card)
+  );
+  border: 1px solid var(--border);
+}
+/* Room for the phone's action bar, so it never covers the end of the page. */
+@media (max-width: 47.99rem) {
+  .fit-footroom { padding-bottom: 5.5rem; }
+}
+
+/* ─── Chips: one choice among a few, such as a filter ───────────────────────── */
+
+.fit-chip {
+  min-height: var(--fit-chip-height, 2.6rem);
+  padding: 0.35rem 0.95rem;
+  font-family: var(--fit-chip-font, var(--font-body));
+  font-weight: var(--fit-chip-weight, 700);
+  font-size: var(--fit-chip-size, 0.875rem);
+  /* Unset, the letter-spacing is as around the chip, and the case as written, as each was before a
+     foundation could set them (a button's case is the browser's `none`, never its parent's). */
+  letter-spacing: var(--fit-chip-letters);
+  text-transform: var(--fit-chip-case, none);
+  color: var(--body);
+  border: 1px solid var(--border);
+  border-radius: var(--fit-radius-button);
+  cursor: pointer;
+}
+.fit-chip:hover { border-color: var(--heading); color: var(--heading); }
+.fit-chip-on {
+  background: var(--fit-chip-on-fill, var(--heading));
+  border-color: var(--fit-chip-on-line, var(--heading));
+  color: var(--fit-chip-on-ink, var(--section));
+}
+.fit-chip-on:hover { color: var(--fit-chip-on-ink, var(--section)); }
+
+} /* end @layer components */
+
+/* ─── Entries in a column ────────────────────────────────────────────────────────
+ * A grid of entries (Collection's COLS, as cards, points and pictures take them) has its columns
+ * from the screen's width: one on a phone, the number it asks for from a small or a large screen up.
+ * In a column of Columns, the screen's width says nothing of the room it has, and at a tablet's width
+ * two columns of points in half the page leave each a line a word wide. So a cell is a container, and
+ * a grid of entries in one takes no more columns than the cell has room for, about 15rem each with
+ * the space between them: two from 33rem, three from 50rem, four from 67rem. A cell's width never
+ * depends on what it holds (its track or its share is set), so its containing changes nothing else.
+ */
+.fit-cell { container-type: inline-size; }
+@layer utilities {
+  @container (width < 33rem) {
+    .fit-cell .fit-cols { grid-template-columns: minmax(0, 1fr); }
+  }
+  @container (33rem <= width < 50rem) {
+    .fit-cell .fit-cols:is(.lg\:grid-cols-3, .lg\:grid-cols-4) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container (50rem <= width < 67rem) {
+    .fit-cell .fit-cols.lg\:grid-cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+}
+
+/* ─── A titled text in a column ──────────────────────────────────────────────────
+ * Sections set side by side in Columns open alike. A long text (Editorial) draws its headings as the
+ * text's own, a size under a section's headline; but a text with a title, as the parser reads one (its
+ * opening heading, over the whole text rather than the first of its parts), stands in a cell beside
+ * other sections' headlines, so there its title is drawn as they are (.fit-headline, § Type). Its
+ * other headings stay the text's. In the utilities layer, where the text's own sizes are.
+ */
+@layer utilities {
+  .fit-cell .fit-titled > :is(h1, h2, h3, h4):first-child,
+  .fit-cell .fit-titled > [data-role="pretitle"]:first-child + :is(h1, h2, h3, h4) {
+    font-weight: calc(var(--fit-heading-weight, 700) + var(--type-weight, 0));
+    font-size: calc(var(--fit-headline-size, clamp(2rem, 4.6vw, 3.25rem)) * var(--type-headings, 1));
+    line-height: calc(1 + var(--fit-heading-leading, 0));
+    letter-spacing: calc(var(--type-letters, 0) * 1em);
+  }
+}
