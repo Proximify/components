@@ -21,6 +21,9 @@
     "components",
     "utils"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "uniweb",
     "component-library",
@@ -39,9 +42,5 @@
     "@uniweb/core": "^1.6.29",
     "@uniweb/kit": "^1.8.9",
     "react": "^19.0.0"
-  },
-  "devDependencies": {
-    "@uniweb/core": "workspace:*",
-    "@uniweb/kit": "workspace:*"
   }
 }
