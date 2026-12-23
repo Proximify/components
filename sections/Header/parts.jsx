@@ -11,11 +11,11 @@ import { Img } from '../../components/Versions.jsx'
 // front desk's `useRoom`); below it, and at every width for `none`, the menu is the phone's menu.
 
 export const AT = {
-  lg: { block: 'lg:block', flex: 'lg:flex', hidden: 'lg:hidden', center: 'lg:justify-self-center', ml0: 'lg:ml-0' },
-  xl: { block: 'xl:block', flex: 'xl:flex', hidden: 'xl:hidden', center: 'xl:justify-self-center', ml0: 'xl:ml-0' },
-  wide: { block: 'min-[1400px]:block', flex: 'min-[1400px]:flex', hidden: 'min-[1400px]:hidden', center: 'min-[1400px]:justify-self-center', ml0: 'min-[1400px]:ml-0' },
-  '2xl': { block: '2xl:block', flex: '2xl:flex', hidden: '2xl:hidden', center: '2xl:justify-self-center', ml0: '2xl:ml-0' },
-  none: { block: '', flex: '', hidden: '', center: '', ml0: '' },
+  lg: { block: 'lg:block', flex: 'lg:flex', grid: 'lg:grid', hidden: 'lg:hidden', center: 'lg:justify-self-center', ml0: 'lg:ml-0' },
+  xl: { block: 'xl:block', flex: 'xl:flex', grid: 'xl:grid', hidden: 'xl:hidden', center: 'xl:justify-self-center', ml0: 'xl:ml-0' },
+  wide: { block: 'min-[1400px]:block', flex: 'min-[1400px]:flex', grid: 'min-[1400px]:grid', hidden: 'min-[1400px]:hidden', center: 'min-[1400px]:justify-self-center', ml0: 'min-[1400px]:ml-0' },
+  '2xl': { block: '2xl:block', flex: '2xl:flex', grid: '2xl:grid', hidden: '2xl:hidden', center: '2xl:justify-self-center', ml0: '2xl:ml-0' },
+  none: { block: '', flex: '', grid: '', hidden: '', center: '', ml0: '' },
 }
 
 /** The bar's box: solid, or see-through over the page's opening, in the opening's theme (`theme`). */
@@ -118,11 +118,12 @@ export function Brand({ name, line, logo, homeLabel, center = false }) {
   )
 }
 
-// The links after the button: any link that is not a profile, shown as its words.
+// The links after the button: any link that is not a profile, shown as its words. In the bar each keeps
+// to one line, a phone number above all; the button's words may take two.
 function TextLinks({ links, className = '' }) {
   if (!links.length) return null
   return (
-    <ul className={`flex flex-wrap items-center gap-x-4 gap-y-1 ${className}`}>
+    <ul className={`flex items-center gap-x-4 gap-y-1 ${className}`}>
       {links.map((link, i) => (
         <li key={`${link.href}-${i}`}>
           <Link href={link.href} className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold text-heading underline-offset-4 hover:text-link hover:underline">{link.label}</Link>
@@ -312,7 +313,7 @@ export function Tools({ fits, action, links, profiles, locales, labels, search, 
   return (
     <div className="flex items-center gap-1">
       <div className={`hidden items-center gap-1 ${at.flex}`}>
-        <TextLinks links={links} className="mr-2" />
+        <TextLinks links={links} className="mr-2 whitespace-nowrap" />
         <Profiles links={profiles} look="header" />
         <Languages locales={locales} label={labels.languages} />
       </div>
@@ -362,7 +363,7 @@ export function PhoneMenu({ fits, items, action, links, profiles, locales, label
         <div className="flex flex-wrap items-center gap-4 pt-4">
           {action ? <Action link={action} small /> : null}
           <LanguageList locales={locales} label={labels.languages} />
-          <TextLinks links={links} />
+          <TextLinks links={links} className="flex-wrap" />
           <Profiles links={profiles} look="header" />
         </div>
       </nav>
