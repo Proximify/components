@@ -1,6 +1,6 @@
 {
   "name": "@proximify/components",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A component library for Uniweb foundations, with a design of its own: thirty section types ready to offer, and the components they are built from.",
   "type": "module",
   "main": "./index.js",
