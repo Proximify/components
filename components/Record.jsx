@@ -4,6 +4,7 @@ import Glyph from './Glyph.jsx'
 import Markdown from './Markdown.jsx'
 import Photo from './Photo.jsx'
 import { textParts } from './Versions.jsx'
+import { widestWord } from '../utils/figures.js'
 
 // The parts a record in full is drawn with — an article, a person, a service, a project, an event, a
 // product: its long text in the theme's prose, its facts each under its name, the panel that stays
@@ -45,13 +46,14 @@ export const hasText = (value) => Boolean(value && (typeof value === 'object' ||
 
 /**
  * The price as the page's figure, as large as it can be and still read, since a price is as long as
- * its author writes it — "From $95", or "From $42,000 for a typical half-acre site". Each wraps.
+ * its author writes it — "From $95", or "From $42,000 for a typical half-acre site". Each wraps, and
+ * where the facts have no room for its widest word on one line, it is set smaller (utils/figures.js).
  */
 export function figureSize(text) {
   const length = String(text ?? '').length
-  if (length <= 14) return 'text-5xl !leading-[1.02]'
-  if (length <= 26) return 'text-4xl !leading-[1.05]'
-  return 'text-2xl !leading-snug sm:text-[1.7rem]'
+  if (length <= 14) return '[--fit-figure-size:var(--text-5xl)] !leading-[1.02]'
+  if (length <= 26) return '[--fit-figure-size:var(--text-4xl)] !leading-[1.05]'
+  return '[--fit-figure-size:var(--text-2xl)] !leading-snug sm:[--fit-figure-size:1.7rem]'
 }
 
 /**
@@ -62,9 +64,10 @@ export function figureSize(text) {
 export function Facts({ facts, row = false, pairs = false, className = '' }) {
   const shown = (facts || []).filter((fact) => fact && (fact.value || fact.value === 0))
   if (!shown.length) return null
+  const figures = shown.filter((fact) => fact.figure).map((fact) => fact.value)
   const layout = pairs ? 'grid grid-cols-2 gap-x-6 gap-y-5' : `flex gap-x-10 gap-y-6 ${row ? 'flex-wrap items-end' : 'flex-col'}`
   return (
-    <dl className={`${layout} ${className}`}>
+    <dl className={`${layout} ${figures.length ? 'fit-figure-room w-full' : ''} ${className}`} style={figures.length ? { '--fit-figure-word': widestWord(figures) } : undefined}>
       {shown.map((fact, i) => (
         <div key={i} className="min-w-0">
           {fact.name ? <dt className="fit-label !text-[color:var(--subtle)]">{fact.name}</dt> : null}

@@ -255,15 +255,16 @@
 }
 .fit-figure {
   font-weight: calc(var(--fit-heading-weight, 700) + var(--type-weight, 0));
+  font-size: var(--fit-figure-size);
   line-height: calc(0.85 + var(--fit-heading-leading, 0));
   letter-spacing: calc(-0.02em * var(--fit-heading-tracking, 1));
   white-space: nowrap;
 }
-/* A figure in a column of its own: the size its look asks for (`--fit-figure-size`), or the largest at
- * which the column holds the widest word of its section's figures (`--fit-figure-word`, in ems) on one
- * line (components/Figures.jsx). */
+/* A figure in a room of a known width, its column or a record's facts: its own size
+ * (`--fit-figure-size`), or the largest at which the room holds the widest word of its figures
+ * (`--fit-figure-word`, in ems) on one line (utils/figures.js). */
 .fit-figure-room { container-type: inline-size; }
-.fit-figure-room > .fit-figure { font-size: min(var(--fit-figure-size), calc(100cqi / var(--fit-figure-word))); }
+.fit-figure-room .fit-figure { font-size: min(var(--fit-figure-size), calc(100cqi / var(--fit-figure-word))); }
 /* Words an author marks [like this]{accent} take the colour of the light. */
 .fit-display [accent],
 .fit-display-page [accent],
