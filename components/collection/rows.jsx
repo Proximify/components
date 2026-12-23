@@ -110,7 +110,7 @@ function Menu({ entries, price, top = 'mt-10' }) {
               {shown ? (
                 <>
                   <span aria-hidden="true" className="min-w-6 flex-1 -translate-y-1 border-b-2 border-dotted border-subtle/50" />
-                  <Price product={entry} price={price} className="shrink-0" priceClassName="fit-title tabular-nums" />
+                  <Price product={entry} price={price} className="max-w-1/2 shrink-0 text-right" priceClassName="fit-title tabular-nums" />
                 </>
               ) : null}
             </div>

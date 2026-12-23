@@ -38,11 +38,12 @@ export function usePrice() {
 }
 
 // A product's price and what it buys, "$4.50 per loaf": the price in the caller's type, its unit small.
+// A price written as a phrase, longer than the line it stands on, wraps as any words do.
 export default function Price({ product, price, className = '', priceClassName = '' }) {
   const text = price(product?.price)
   if (!text) return null
   return (
-    <span className={`whitespace-nowrap ${className}`}>
+    <span className={className}>
       <span className={priceClassName}>{text}</span>
       {product.unit ? <span className="fit-small"> {product.unit}</span> : null}
     </span>
