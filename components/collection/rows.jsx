@@ -1,4 +1,5 @@
 import { Link } from '@uniweb/kit'
+import Action from '../Action.jsx'
 import Glyph from '../Glyph.jsx'
 import Markdown from '../Markdown.jsx'
 import Photo from '../Photo.jsx'
@@ -153,7 +154,7 @@ function EventRows({ entries, top = 'mt-10' }) {
             <EventFacts facts={entry.facts} />
             {filled(entry.line) ? <Say as="p" text={entry.line} className="fit-copy mt-3 max-w-2xl" /> : null}
           </div>
-          {entry.action ? <Link href={entry.action.href} className={`fit-btn fit-btn-sm fit-btn-quiet relative z-[1] justify-self-start sm:justify-self-end ${entry.stamp ? 'col-start-2 sm:col-start-auto' : ''}`}>{entry.action.label}</Link> : null}
+          {entry.action ? <Action link={entry.action} kind="quiet" small className={`relative z-[1] justify-self-start sm:justify-self-end ${entry.stamp ? 'col-start-2 sm:col-start-auto' : ''}`} /> : null}
         </li>
       ))}
     </ul>

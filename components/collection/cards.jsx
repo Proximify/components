@@ -107,12 +107,7 @@ function EventCards({ entries, top = 'mt-12' }) {
             <EventWhen when={entry.when} className="mt-2" />
             <EventFacts facts={entry.facts} />
             {entry.description ? <Markdown text={entry.description} className="mt-4" paragraphClassName="fit-copy mt-3 first:mt-0" /> : filled(entry.line) ? <Say as="p" text={entry.line} className="fit-copy mt-4" /> : null}
-            {entry.action ? (
-              <Link href={entry.action.href} className="fit-btn fit-btn-action relative z-[1] mt-6">
-                {entry.action.label}
-                <Glyph name="arrow" size={18} className="fit-arrow" />
-              </Link>
-            ) : null}
+            {entry.action ? <Action link={entry.action} arrow className="relative z-[1] mt-6" /> : null}
           </div>
         </article>
       ))}
