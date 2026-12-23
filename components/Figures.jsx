@@ -1,5 +1,5 @@
-import { Icon, P, Span } from '@uniweb/kit'
-import Say from './Say.jsx'
+import { Icon, P, Span, stripTags } from '@uniweb/kit'
+import Say, { wordsOf } from './Say.jsx'
 
 // A few numbers that make a case — 21 years, 4 hours, 40% more bookings — each a figure in the
 // light's colour and what it counts, with a line or an icon: one copy for every section that sets
@@ -13,6 +13,14 @@ import Say from './Say.jsx'
 // (`results`, `large` for the list) or on its page (`achieved`, `band` across the page).
 
 const LINK = '!text-[color:var(--link)]'
+
+// How wide the widest word of the figures is, in ems of a bold heading font. In a section of figures,
+// each is set as large as its look asks (`--fit-figure-size`) while its column holds that word on one
+// line, and smaller where it doesn't (styles.css, `.fit-figure-room`): a number is never broken before
+// its last digit or its sign, and the figures of a section stay one size.
+const widthOf = (letter) => (/[.,:;'’!|]/.test(letter) ? 0.3 : /[1iljft/]/.test(letter) ? 0.46 : /[%MWmw@—]/.test(letter) ? 0.92 : 0.62)
+const widestWord = (entries) =>
+  Math.max(1, ...entries.flatMap((entry) => stripTags(String(wordsOf(entry.figure) ?? '')).split(/\s+/).map((word) => [...word].reduce((width, letter) => width + widthOf(letter), 0))))
 
 // A run of figures over their words: a definition list, each figure under its words in the source
 // order and above them on the page.
@@ -56,10 +64,13 @@ export default function Figures({ entries, look = 'opening', center = false, lar
     return <Paired entries={all} list="flex flex-wrap items-start gap-x-10 gap-y-4" term="fit-label mt-3 !text-[color:var(--body)]" figure={`fit-figure ${size}`} termWords={false} figureWords={false} />
   }
   if (look === 'stats') {
+    const room = { '--fit-figure-word': widestWord(all) }
     return all.map((entry, i) => (
       <div key={i} className={itemClassName}>
         {entry.icon ? <Icon {...entry.icon} size="28" className="mb-5 text-link" /> : null}
-        <Span text={entry.figure} className={`fit-figure block !whitespace-normal ${LINK} ${large ? 'text-6xl lg:text-7xl' : 'text-5xl'}`} />
+        <div className="fit-figure-room" style={room}>
+          <Span text={entry.figure} className={`fit-figure block leading-none !whitespace-normal ${LINK} ${large ? '[--fit-figure-size:3.75rem] lg:[--fit-figure-size:4.5rem]' : '[--fit-figure-size:3rem]'}`} />
+        </div>
         {entry.label ? <P text={entry.label} className={`font-bold text-heading ${large ? 'mt-5 text-lg' : 'mt-4'}`} /> : null}
         {entry.note ? <P text={entry.note} className="fit-small mt-1.5" /> : null}
       </div>
@@ -68,14 +79,15 @@ export default function Figures({ entries, look = 'opening', center = false, lar
   if (look === 'ledger') {
     // Between two rules, each figure over a small label and a line, in tabular figures so a column of
     // them lines up; the grid's columns are the section's (`className`).
+    const room = { '--fit-figure-word': widestWord(all) }
     return (
       <dl className={`grid gap-x-8 gap-y-9 border-y border-border py-8 ${className}`}>
         {all.map((entry, i) => (
           <div key={i} className="flex min-w-0 flex-col">
             <dt className="order-2 mt-3"><Span text={entry.label} className="fit-label !text-[color:var(--heading)]" /></dt>
-            <dd className="order-1">
+            <dd className="fit-figure-room order-1" style={room}>
               {entry.icon ? <Icon {...entry.icon} size="24" className="mb-4 text-link" /> : null}
-              <Span text={entry.figure} className={`fit-figure block !whitespace-normal tabular-nums ${LINK} ${large ? 'text-5xl sm:text-6xl' : 'text-[2rem] sm:text-[2.5rem]'}`} />
+              <Span text={entry.figure} className={`fit-figure block !whitespace-normal tabular-nums ${LINK} ${large ? 'leading-none [--fit-figure-size:3rem] sm:[--fit-figure-size:3.75rem]' : '[--fit-figure-size:2rem] sm:[--fit-figure-size:2.5rem]'}`} />
             </dd>
             {entry.note ? <dd className="order-3 mt-1.5"><P text={entry.note} className="fit-small" /></dd> : null}
           </div>

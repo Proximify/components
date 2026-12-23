@@ -259,6 +259,11 @@
   letter-spacing: calc(-0.02em * var(--fit-heading-tracking, 1));
   white-space: nowrap;
 }
+/* A figure in a column of its own: the size its look asks for (`--fit-figure-size`), or the largest at
+ * which the column holds the widest word of its section's figures (`--fit-figure-word`, in ems) on one
+ * line (components/Figures.jsx). */
+.fit-figure-room { container-type: inline-size; }
+.fit-figure-room > .fit-figure { font-size: min(var(--fit-figure-size), calc(100cqi / var(--fit-figure-word))); }
 /* Words an author marks [like this]{accent} take the colour of the light. */
 .fit-display [accent],
 .fit-display-page [accent],
