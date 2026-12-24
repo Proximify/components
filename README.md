@@ -1,6 +1,6 @@
 # @proximify/components
 
-Section types and components for [Uniweb](https://github.com/uniweb/docs) foundations to share. Your foundation imports the ones it needs, and only their code reaches your sites.
+Section types and components for [Uniweb](https://github.com/uniweb/docs) foundations to share. Your foundation imports the ones it needs, and only their code and their classes reach your sites.
 
 - **Thirty section types,** most in several arrangements, 90 in all: openings, cards, plans, questions, forms, a header and a footer, and an article, an event, a project or a person in full.
 - **The components they are built from,** for the section types you write yourself.
@@ -39,7 +39,7 @@ Each `add section` writes two small files in the foundation's `sections/`, which
 @import "@proximify/components/styles.css";
 ```
 
-The stylesheet is the one part that comes whole: about 12 KB compressed, whatever you take.
+The classes come with the types you take. The stylesheet's own rules come whole, about 2.5 KB compressed. With seven of the types, the library adds about 9 KB to your foundation's CSS.
 
 An author then names the type for a section of a page:
 
