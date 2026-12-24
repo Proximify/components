@@ -98,7 +98,7 @@ export function DesktopMenu({ items, route, label, className = '' }) {
  * `logo` a picture. With no name, the link is named for a screen reader by `homeLabel`.
  */
 export function Brand({ name, line, logo, homeLabel, center = false }) {
-  const wordmark = name ? <Text as="span" text={name} className="font-display text-[1.25rem] [font-weight:var(--fit-brand-weight,var(--fit-heading-weight,700))] leading-none tracking-[calc(0.04em*var(--fit-heading-tracking,1))] text-heading [text-transform:var(--fit-heading-case)] min-[400px]:text-[1.45rem] sm:whitespace-nowrap" /> : null
+  const wordmark = name ? <Text as="span" text={name} className="font-display text-[1.25rem] [font-weight:var(--fit-brand-weight,var(--fit-heading-weight,700))] leading-none tracking-[calc(0.04em*var(--fit-heading-tracking,0))] text-heading [text-transform:var(--fit-heading-case)] min-[400px]:text-[1.45rem] sm:whitespace-nowrap" /> : null
   return (
     // On the narrowest phones a long business name takes two lines and a smaller size,
     // so the menu button stays on the screen; from a small tablet up it keeps one line.

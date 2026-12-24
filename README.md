@@ -1,19 +1,27 @@
 # @proximify/components
 
-A component library for [Uniweb](https://github.com/uniweb/docs) foundations, with a design of its own:
+Section types and components for [Uniweb](https://github.com/uniweb/docs) foundations to share. Your foundation imports the ones it needs, and only their code reaches your sites.
 
-- **Thirty section types,** ready for a site's authors: openings, cards, plans, questions, forms, a header and a footer, and an article, an event, a project or a person in full.
+- **Thirty section types,** most in several arrangements, 90 in all: openings, cards, plans, questions, forms, a header and a footer, and an article, an event, a project or a person in full.
 - **The components they are built from,** for the section types you write yourself.
 
-Everything in it shares one look: large headings in capitals, a soft glow in the theme's colours, a short line of light under each heading. A site's theme gives it its colours and fonts, in light and dark. [Each site can adjust the look](#settings-a-site-can-change), and [your foundation can redraw it](#a-design-of-your-own).
+![Twelve samples: an opening with a grid of pictures and one over a picture, a person beside a quote, bars, four portraits, cards as a board and as a list, news, quotes, a timeline, plans and a gallery](https://raw.githubusercontent.com/Proximify/components/main/preview.jpg)
 
-![The same page in two themes: on the left with a dark, glowing opening and headings in capitals, on the right light and plain, with serif headings and square corners](https://raw.githubusercontent.com/Proximify/components/main/preview.jpg)
+These twelve samples come from four sites on one foundation. Each site has its own colours, fonts and [settings](#settings-for-each-site).
 
-It's an ordinary library: it isn't part of the Uniweb framework, and the framework doesn't depend on it. [You can publish one of your own](https://github.com/uniweb/docs/blob/main/development/libraries.md#publishing-one) the same way.
+## A library, not a foundation
 
-## Start
+A **foundation** is what a site is made with. Its section types are the ones the site's authors choose from, it decides how they look, and every visitor loads it. So it offers what its sites need, and no more.
 
-Install it in the foundation, then name each section type you want to offer. In a project that `npx uniweb@latest create my-site` makes, the foundation is `src`:
+A **library** is what foundations are made with. No site names it and no author sees it: a section type in it reaches authors when a foundation passes it on, and a component reaches a page when a foundation's code uses it. Code that nobody imports stays out of every bundle, so a library can hold far more than any one foundation would want.
+
+This one is meant to. It's where we collect section types and components worth keeping, whether or not a foundation uses them yet. There is no site to start from here, and being in the library is no reason to use something. Look here when your foundation needs a section type or a component, and take it if it fits.
+
+[Libraries](https://github.com/uniweb/docs/blob/main/development/libraries.md) says more about the two, and how to make or publish a library of your own. This one isn't part of the Uniweb framework, and the framework doesn't depend on it.
+
+## Take what you need
+
+Install the library in your foundation, then name each section type you want to offer. In a project that `npx uniweb@latest create my-site` makes, once it's installed, the foundation is `src`:
 
 ```bash
 npm install @proximify/components -w src        # with pnpm: pnpm --filter src add @proximify/components
@@ -21,7 +29,7 @@ npx uniweb add section Hero --library @proximify/components
 npx uniweb add section FAQ --library @proximify/components
 ```
 
-Each one gets two small files in the foundation's `sections/`, which pass the library's on. The first one also adds the library's stylesheet to the foundation's `styles.css`. Check that the file has all five of these lines, in this order:
+Each `add section` writes two small files in the foundation's `sections/`, which pass the library's type on to your authors. The first one also adds the library's stylesheet to the foundation's `styles.css`. Check that the file has all five of these lines, in this order:
 
 ```css
 @import "tailwindcss" source("./");
@@ -30,6 +38,8 @@ Each one gets two small files in the foundation's `sections/`, which pass the li
 @import "@uniweb/kit/looks.css";          /* corners and shadows follow a site's settings */
 @import "@proximify/components/styles.css";
 ```
+
+The stylesheet is the one part that comes whole: about 12 KB compressed, whatever you take.
 
 An author then names the type for a section of a page:
 
@@ -47,14 +57,6 @@ theme: dark
 Six weeks from seed, on your bench by May.
 
 [Order now](/order) [How we grow](/about)
-```
-
-To offer all thirty:
-
-```bash
-for type in Article Articles CallToAction Callout Cards Columns Compare Contact Editorial Event Events FAQ Figures Footer Gallery Header Hero Logos Notice Plans Points Profile Project Projects RequestForm Spotlight Steps Tabs Team Testimonials; do
-  npx uniweb add section $type --library @proximify/components
-done
 ```
 
 ## Section types
@@ -88,13 +90,13 @@ done
 | **Team**, **Profile** | your people, and one of them in full | `cards` `portraits` `list` `names`; `beside` `centered` |
 | **Testimonials** | what people say about you | `grid` `lead` `slider` `beside` |
 
-`npx uniweb docs`, run in the foundation, writes what each type you offer takes and can be set to, in `COMPONENTS.md`.
+Nearly all come with presets, a type already set for a common use, which the Uniweb app offers by name. `npx uniweb docs`, run in the foundation, writes what each type you offer takes and can be set to, in `COMPONENTS.md`.
 
 A form shows only on a site that has somewhere to send it: an address under `services: submit:` in its `site.yml` ([Receiving form submissions](https://github.com/uniweb/docs/blob/main/development/receiving-form-submissions.md)). That goes for RequestForm, and for the sign-up forms of Events and Footer.
 
 ## Components
 
-A section type you write can be built from the same components, so it shares the design and follows the same settings. This one draws a few numbers under a heading:
+A section type you write can be built from the same components, so it looks like those you took and follows the same settings. This one draws a few numbers under a heading:
 
 ```jsx
 // sections/Harvest/index.jsx
@@ -198,9 +200,28 @@ A picture that needs another version in the dark has it right after it, marked `
 
 The dark one shows wherever its section is dark, by the section's own theme or because the page is in dark mode, and it is loaded only there. A logo in the header or the footer takes one the same way.
 
-## Settings a site can change
+## How it looks
 
-The library is drawn with the defaults below. To let each of your sites change them, take its settings in the foundation's `main.js`:
+The library has no look of its own to keep. With nothing set, its sections are plain: the site's colours and fonts, headings and buttons as written, no glow and no coloured lines. The rest is decided in two places.
+
+### Values for your foundation
+
+What all your sites share goes in the foundation's `styles.css`: the weight and size of the headings, the buttons, the labels, tags and fields.
+
+```css
+:root {
+  --fit-heading-weight: 500;
+  --fit-button-height: 2.75rem;
+  --fit-control-font: var(--font-body);   /* buttons and menu links in the text's font */
+  --fit-bar: block;                       /* a short line under each heading, in the theme's colours */
+}
+```
+
+The library's own `styles.css` lists all 46 at its top, under *A foundation's own design*, each with its default.
+
+### Settings for each site
+
+What each site may change for itself is a setting. Take the library's in your foundation's `main.js`:
 
 ```js
 import { vars as look, backgrounds } from '@proximify/components'
@@ -210,24 +231,23 @@ export const vars = { ...look }
 export default { name: 'my-foundation', backgrounds }
 ```
 
-A site then sets them in its `theme.yml`, and the Uniweb app offers each one to its author. The page on the right, above, has these:
+A site then sets them in its `theme.yml`, and the Uniweb app offers each one to its author. The dark site in the picture above has these, with a condensed font for its headings:
 
 ```yaml
+appearance: dark
 colors:
-  primary: '#2f6b4f'
-  secondary: '#a3b18a'
-fonts:
-  heading: Georgia, serif
+  primary: '#eb9a45'
+  secondary: '#d5472e'
 vars:
-  headings: none
-  glow: '0'
-  shape: '0'
+  headings: uppercase
+  glow: '1'
+  shape: '0.5'
 ```
 
 | Setting | What it changes | Values |
 |---|---|---|
-| `headings` | headings in capitals, or as written | **`uppercase`** `none` |
-| `glow` | how strongly the theme's colours glow | `0` `0.5` **`1`** |
+| `headings` | headings as written, or in capitals | **`none`** `uppercase` |
+| `glow` | how strongly the theme's colours glow | **`0`** `0.5` `1` |
 | `shape` | how round the corners are | `0` `0.5` **`1`** `2` |
 | `depth` | how strong the shadows are | `0` `0.6` **`1`** `1.5` |
 | `space` | how much room sections leave around their content | `0.75` **`1`** `1.33` |
@@ -236,30 +256,15 @@ vars:
 | `type-letters` | the letter spacing of the large headings | `-0.025` **`0`** `0.025` |
 | `type-lines` | the space between lines of text | `0.9` **`1`** `1.12` |
 | `portraits` | photos of people: as taken, black and white, warmed | **`none`** `grayscale(1)` `sepia(0.35)` |
-| `motion` | whether the glow breathes slowly | `0` **`1`** |
+| `motion` | whether the glow breathes slowly | **`0`** `1` |
 | `page-width` | the widest column of content | **`76rem`** |
 | `page-gutter` | the margins of the page | **`clamp(1.25rem, 5vw, 3rem)`** |
 | `band-space` | the space above and below a section's content | **`clamp(3.5rem, 8vw, 7rem)`** |
 | `header-height` | the height of the bar at the top | **`4.5rem`** |
 
-For another default in your foundation, write the setting after the spread: `headings: { ...look.headings, default: 'none' }`.
+To start your sites from another value, write the setting after the spread: `headings: { ...look.headings, default: 'uppercase' }`.
 
-With `backgrounds`, an author can put the glow behind any section, with `background: glow`, `glow-right` or `glow-floor`.
-
-## A design of your own
-
-What a site shouldn't change is your foundation's to set, in its `styles.css`: the weight and size of the headings, the buttons, the labels, tags and fields.
-
-```css
-:root {
-  --fit-bar: none;              /* no line of light under a heading */
-  --fit-heading-weight: 500;
-  --fit-control-case: none;     /* buttons and menu links as written */
-  --fit-button-height: 2.75rem;
-}
-```
-
-The library's own `styles.css` lists all 46 at its top, under *A foundation's own design*, each with its default.
+With `backgrounds`, an author can put a glow behind any section, with `background: glow`, `glow-right` or `glow-floor`.
 
 ## Changing a type
 
@@ -280,8 +285,20 @@ The library's own `styles.css` lists all 46 at its top, under *A foundation's ow
 
 ## Updates
 
-- **`0.1.x` only repairs.** A page that was right looks the same after it.
+- **`0.2.x` only repairs.** A page that was right looks the same after it.
 - **`0.x.0` may change the look,** or rename or remove something.
+
+`0.2.0` made the defaults plain. A foundation that wants to keep the look of `0.1` starts its sites from `headings: uppercase`, `glow: '1'` and `motion: '1'`, and sets these:
+
+```css
+:root {
+  --fit-bar: block;
+  --fit-edge: block;
+  --fit-heading-tracking: 1;
+  --fit-heading-leading: 0;
+  --fit-control-letters: 0em;
+}
+```
 
 It works with React 19, and with your foundation's own `@uniweb/kit` (1.8.9 or later) and `@uniweb/core` (1.6.29 or later).
 

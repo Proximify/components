@@ -4,8 +4,8 @@ import Checklist from '../../components/Checklist.jsx'
 import { Boxes, Tags } from './lists.jsx'
 
 // The card in each colour: its surface and border, the edge along its top, and the colour of its
-// marks (the icon, the checklist's ticks). The plain card takes the light of the theme along its
-// top, as the house's highlighted panels do; the others take the theme's amber or red.
+// marks (the icon, the checklist's ticks). The plain card's top has the foundation's line, where it
+// draws one (`--fit-edge`), as the other highlighted panels do; the others take the theme's amber or red.
 const TONES = {
   plain: { box: 'fit-edge', edge: '', mark: 'text-link', tile: 'bg-muted' },
   important: { box: 'border-warning/50 bg-warning-subtle', edge: 'bg-warning', mark: 'text-warning', tile: 'bg-section' },

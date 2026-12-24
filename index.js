@@ -1,14 +1,14 @@
-// What a foundation's main.js may take from this library, so that each of its sites can adjust the
-// library's look in its theme.yml, and the app offers each setting:
+// What a foundation's main.js may take from this library, so that each of its sites can adjust how the
+// sections look in its theme.yml, and the app offers each setting:
 //
 //   import { vars as look, backgrounds } from '@proximify/components'
 //
 //   export const vars = { ...look }
 //   export default { name: '@acme/classic', backgrounds }
 //
-// A foundation that takes none of it is drawn as the defaults say (styles.css), and one that wants
-// another default writes it after the spread. Plain JavaScript with no imports: the build loads a
-// foundation's main.js in Node.
+// The defaults are plain: headings as written, no glow. A foundation gives its sites another start by
+// writing its own default after the spread, and one that takes none of this is drawn as the defaults say
+// (styles.css). Plain JavaScript with no imports: the build loads a foundation's main.js in Node.
 
 export const vars = {
   'page-width': { default: '76rem', description: 'Widest column of content' },
@@ -17,10 +17,10 @@ export const vars = {
   'header-height': { default: '4.5rem', description: 'Height of the bar at the top of every page' },
 
   // ─── House style ──────────────────────────────────────────────────────────────
-  // The standard look variables (@uniweb/schemas/looks): numbers the library's own sizes are multiplied
-  // by, where 1 is its own design, or that are added to them, where 0 is. Their labels and descriptions
-  // are the standard's English word for word, so an editor shows them in the author's language
-  // (@uniweb/schemas/labels). `headings`, `glow`, `portraits` and `motion` are the library's.
+  // The standard look variables (@uniweb/schemas/looks): numbers that a foundation's sizes are multiplied
+  // by, where 1 leaves them as they are, or that are added to them, where 0 does. Their labels and
+  // descriptions are the standard's English word for word, so an editor shows them in the author's
+  // language (@uniweb/schemas/labels). `headings`, `glow`, `portraits` and `motion` are the library's.
   shape: {
     label: 'Corners',
     group: 'House style',
@@ -34,7 +34,7 @@ export const vars = {
     group: 'House style',
     type: 'select',
     options: ['0', '0.5', '1'],
-    default: '1',
+    default: '0',
     description: 'How strongly the theme’s colours glow behind openings, bands and the footer: 0 not at all, 0.5 softly, 1 fully',
   },
   headings: {
@@ -42,7 +42,7 @@ export const vars = {
     group: 'House style',
     type: 'select',
     options: ['uppercase', 'none'],
-    default: 'uppercase',
+    default: 'none',
     description: 'Whether headings are set in capitals: uppercase, or none to keep them as written',
   },
   'type-headings': {
@@ -106,15 +106,16 @@ export const vars = {
     group: 'House style',
     type: 'select',
     options: ['1', '0'],
-    default: '1',
+    default: '0',
     description: 'Whether the glow breathes slowly: 1 it does, 0 it stands still (it always stands still for a visitor who asks for less motion)',
   },
 }
 
 // The glow as a background an author may put behind any section (`background: glow`), beside the types
-// that draw it themselves, at the strength the site's `glow` gives (styles.css, § The glow).
+// that draw it themselves. It is as strong as the site's `glow`, and shows on a site that has none
+// (styles.css, § The glow).
 export const backgrounds = {
-  glow: { label: 'Glow', className: 'fit-glow' },
-  'glow-right': { label: 'Glow from the right', className: 'fit-glow fit-glow-right' },
-  'glow-floor': { label: 'Glow rising from below', className: 'fit-glow fit-glow-floor' },
+  glow: { label: 'Glow', className: 'fit-glow fit-glow-named' },
+  'glow-right': { label: 'Glow from the right', className: 'fit-glow fit-glow-right fit-glow-named' },
+  'glow-floor': { label: 'Glow rising from below', className: 'fit-glow fit-glow-floor fit-glow-named' },
 }

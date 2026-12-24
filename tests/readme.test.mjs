@@ -43,6 +43,8 @@ test('the table of types names each one, with its arrangements', () => {
   }
   assert.deepEqual(sorted(named), sorted(Object.keys(types)))
   assert.equal(named.length, 30, 'the README says thirty')
+  const arrangements = Object.values(types).flatMap((type) => type.params?.layout?.options ?? [])
+  assert.equal(arrangements.length, Number(readme.match(/arrangements, (\d+) in all/)[1]))
 })
 
 test('the table of components names what each file exports', () => {
@@ -50,11 +52,6 @@ test('the table of components names what each file exports', () => {
     const source = read(`components/${codes(file)[0]}`)
     for (const name of codes(names)) assert.match(source, new RegExp(`export (default )?function ${name}\\b`), name)
   }
-})
-
-test('the command that offers every type names each one', () => {
-  const [, names] = readme.match(/for type in ([^;]+);/)
-  assert.deepEqual(sorted(names.trim().split(' ')), sorted(Object.keys(types)))
 })
 
 test('the table of settings gives each one, with its values and its default', () => {
@@ -67,6 +64,9 @@ test('the table of settings gives each one, with its values and its default', ()
       assert.deepEqual(sorted(codes(values)), sorted(vars[name].options), `the values of ${name}`)
     }
   }
+  // The values an example gives are ones the setting has.
+  const [, example] = readme.match(/```yaml\nappearance: dark\n[\s\S]*?\nvars:\n([\s\S]*?)```/)
+  for (const [, name, value] of example.matchAll(/^ {2}([\w-]+): '?([^'\n]+)'?$/gm)) assert.ok(vars[name].options.includes(value), `${name}: ${value}`)
   const [, offered] = readme.match(/With `backgrounds`, (.+)/)
   assert.deepEqual(sorted(codes(offered).map((name) => name.replace('background: ', ''))), sorted(Object.keys(backgrounds)))
 })

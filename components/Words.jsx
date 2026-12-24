@@ -5,10 +5,11 @@ import Glyph from './Glyph.jsx'
 import Say, { wordsOf } from './Say.jsx'
 
 // The words of a section's opening or closing, in the order a reader meets them: the way back, an
-// icon, a small label, the heading, a line under it, the light bar, a quote, the lede and a line
-// after it, then whatever the section adds (`children`: a checklist, its actions, figures, a form),
-// and a note at the end. Every part is optional and draws nothing when empty. Words are the author's
-// — the parser's markup, drawn through kit — or a record's, marked with `plain()` (Say.jsx).
+// icon, a small label, the heading, a line of words under it, a short rule where the foundation draws
+// one (`--fit-bar`), a quote, the lede and a line after it, then whatever the section adds (`children`:
+// a checklist, its actions, figures, a form), and a note at the end. Every part is optional and draws
+// nothing when empty. Words are the author's — the parser's markup, drawn through kit — or a record's,
+// marked with `plain()` (Say.jsx).
 //
 // `look` names how they are set, each as a section has set its own until now:
 //   section    the heading of most sections (Head.jsx)
@@ -136,7 +137,7 @@ const filled = (value) => (Array.isArray(value) ? value.some((line) => String(li
  * @param {string|string[]|object} [lede] - one paragraph, or several where the look sets several
  * @param {string|object} [more] - a smaller line after the lede
  * @param {string|object} [note] - a small line at the end, after what the section adds
- * @param {boolean} [bar] - the section heading's light bar under a heading (the other looks set their own)
+ * @param {boolean} [bar] - whether the foundation's rule may show under a section's heading (the other looks set their own)
  * @param {string} [className] - classes on the section heading's box
  */
 export default function Words({ look = 'section', back, icon, label, heading, subtitle, quote, lede, more, note, center = false, display = false, bar = true, className = '', children }) {

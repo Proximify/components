@@ -2,7 +2,7 @@ export default {
   title: 'Compare',
   family: 'comparison',
   description:
-    'Two sides set against each other, so a visitor sees what you do differently. The first side is what you are compared with, such as the usual way or what others offer, and its points are crossed out; the second is yours, set in the light, and its points are ticked. Each side is a heading, a line or two about it, and its points. Side by side, or one above the other at a reading width.',
+    'Two sides set against each other, so a visitor sees what you do differently. The first side is what you are compared with, such as the usual way or what others offer, and its points are crossed out; the second is yours, its heading in your main colour and its points ticked. Each side is a heading, a line or two about it, and its points. Side by side, or one above the other at a reading width.',
 
   content: {
     pretitle: 'A small label above the heading [0-1]',

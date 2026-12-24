@@ -63,6 +63,7 @@ export default {
     glow: {
       type: 'select',
       label: 'Where the light falls',
+      description: 'Shows when your site’s Glow is turned on.',
       options: [
         { value: 'left', label: 'From the lower left' },
         { value: 'right', label: 'From the right' },

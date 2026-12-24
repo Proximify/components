@@ -9,7 +9,7 @@ import { motion, panelId, tabId } from './scroll.js'
 const TAB = 'flex min-h-11 items-center whitespace-nowrap fit-control [--fit-size:1rem] transition-colors'
 const LOOK = {
   tabs: { on: 'rounded-[var(--fit-radius-button)] bg-primary px-4 text-primary-foreground', off: 'rounded-[var(--fit-radius-button)] px-4 text-subtle hover:bg-muted hover:text-heading' },
-  // The part in view underlined by the house's light bar, the theme's two lights side by side.
+  // The part in view underlined by a line in the theme's two lights, side by side.
   underline: {
     on: 'min-h-14 bg-[linear-gradient(90deg,var(--fit-light-a),var(--fit-light-b))] bg-[length:100%_3px] bg-bottom bg-no-repeat text-heading',
     off: 'min-h-14 text-subtle hover:text-heading',

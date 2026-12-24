@@ -245,7 +245,7 @@ function Board({ entries, cols }) {
           {entry.line ? <Say as="p" text={entry.line} className="fit-small mt-2" /> : null}
           <ul className="mt-4">
             {(entry.list || []).map((one, j) => (
-              <li key={j} className="border-t border-border py-2.5 font-display text-xl [font-weight:var(--fit-title-weight,600)] tracking-[calc(0.02em*var(--fit-heading-tracking,1))] text-heading [text-transform:var(--fit-heading-case)] first:border-0">
+              <li key={j} className="border-t border-border py-2.5 font-display text-xl [font-weight:var(--fit-title-weight,600)] tracking-[calc(0.02em*var(--fit-heading-tracking,0))] text-heading [text-transform:var(--fit-heading-case)] first:border-0">
                 {one.link ? <Link href={one.link.href} className="hover:text-link">{one.link.label}</Link> : <Say as="span" text={one.text} />}
               </li>
             ))}

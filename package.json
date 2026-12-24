@@ -1,7 +1,7 @@
 {
   "name": "@proximify/components",
   "version": "0.1.3",
-  "description": "A component library for Uniweb foundations, with a design of its own: thirty section types ready to offer, and the components they are built from.",
+  "description": "Section types and components for Uniweb foundations to share. A foundation imports the ones it needs, and only their code reaches its sites.",
   "type": "module",
   "main": "./index.js",
   "exports": {

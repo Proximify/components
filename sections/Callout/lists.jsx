@@ -10,7 +10,7 @@ export function Boxes({ entries, columns }) {
     <ul className={`mt-7 grid gap-3 ${BOXES[columns] || BOXES[4]}`}>
       {entries.map((entry, i) => (
         <li key={i} className="flex flex-col items-center justify-center rounded-[var(--fit-radius-sm)] border border-border p-4 text-center">
-          <Text as="p" text={entry.text} className="font-display text-[1.05rem] [font-weight:var(--fit-title-weight,600)] leading-tight tracking-[calc(0.02em*var(--fit-heading-tracking,1))] text-heading [text-transform:var(--fit-heading-case)]" />
+          <Text as="p" text={entry.text} className="font-display text-[1.05rem] [font-weight:var(--fit-title-weight,600)] leading-tight tracking-[calc(0.02em*var(--fit-heading-tracking,0))] text-heading [text-transform:var(--fit-heading-case)]" />
           {entry.second ? <Text as="p" text={entry.second} className="fit-small mt-1 !text-[0.8rem]" /> : null}
         </li>
       ))}
