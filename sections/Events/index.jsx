@@ -39,6 +39,8 @@ function EventsSection({ content, params, block }) {
   // "Leave your email" is said only where there is a form to leave it in.
   const ready = useFormReady(block)
   const asks = !!form?.length && ready
+  // The events are on their way, or their question failed: neither says that none is coming.
+  const waiting = Boolean(block?.dataLoading || block?.dataError?.events)
 
   // An event as an entry, from its record: what it is, when, where, its price and places, its line,
   // its page, and how to ask for a place, for one still to come. With no page of its own on the site,
@@ -92,7 +94,7 @@ function EventsSection({ content, params, block }) {
     <div className="fit-wrap">
       <Head pretitle={content.pretitle} title={content.title} lede={content.paragraphs?.[0]} />
       <Collection layout={layout} look="events" entries={entries} />
-      {!upcoming.length && !written.length ? (
+      {!upcoming.length && !written.length && !waiting ? (
         <div className="fit-panel fit-glow fit-glow-floor mt-8 grid gap-8 overflow-clip p-7 sm:p-10 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="fit-headline !text-[2rem]">{labels.emptyTitle}</p>

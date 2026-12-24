@@ -148,10 +148,10 @@ function TeamSection({ content, params, block }) {
   const line = content.paragraphs?.[1] || ''
   const links = (content.links || []).filter((link) => link?.href && link.label).slice(0, 2)
 
-  // No one to show: while the records are on their way, the heading; with words for it (`empty`),
-  // the heading and those words; with none, nothing at all.
+  // No one to show: while the records are on their way, or when their question failed, the heading;
+  // with words for it (`empty`), the heading and those words; with none, nothing at all.
   if (!people.length) {
-    if (block?.dataLoading) return <div className="fit-wrap">{head}</div>
+    if (block?.dataLoading || block?.dataError?.people) return <div className="fit-wrap">{head}</div>
     if (!labels.empty) return null
     return (
       <div className="fit-wrap">

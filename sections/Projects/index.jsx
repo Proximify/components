@@ -110,10 +110,10 @@ export default function Projects({ content, params, block }) {
     </div>
   ) : null
 
-  // No projects: while the records are on their way, the heading; with words for it (`empty`), the
-  // heading and those words; with none, nothing at all.
+  // No projects: while the records are on their way, or when their question failed, the heading; with
+  // words for it (`empty`), the heading and those words; with none, nothing at all.
   if (!all.length) {
-    if (block?.dataLoading) return <div className="fit-wrap">{top}</div>
+    if (block?.dataLoading || block?.dataError?.projects) return <div className="fit-wrap">{top}</div>
     if (!labels.empty) return null
     return (
       <div className="fit-wrap">

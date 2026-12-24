@@ -82,10 +82,10 @@ function ArticlesSection({ content, params, block }) {
     </div>
   )
 
-  // Nothing to show: while the records are on their way, the heading; with words for it (`empty`),
-  // the heading and those words; with none, nothing at all.
+  // Nothing to show: while the records are on their way, or when their question failed, the heading;
+  // with words for it (`empty`), the heading and those words; with none, nothing at all.
   if (!entries.length) {
-    if (block?.dataLoading) return <div className="fit-wrap">{head}</div>
+    if (block?.dataLoading || block?.dataError?.articles) return <div className="fit-wrap">{head}</div>
     if (!labels.empty) return null
     return (
       <div className="fit-wrap">
