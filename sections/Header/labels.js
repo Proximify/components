@@ -10,6 +10,7 @@ export default {
   searchPlaceholder: 'Search the site',
   searchClose: 'Close search',
   noResults: 'Nothing found for “{query}”.',
+  searchFailed: 'The search didn’t answer. Try again in a moment.',
   dark: 'Switch to dark',
   light: 'Switch to light',
 }

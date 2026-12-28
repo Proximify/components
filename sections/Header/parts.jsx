@@ -238,16 +238,29 @@ function Scheme({ labels }) {
   )
 }
 
-// Search over the site's index, in a panel across the top. With no search on the site, or a host
-// that declines it, nothing.
+// More than the panel shows at once, so the ones after them are asked for only by someone who goes down to them.
+const PART = { limit: 20 }
+
+// Search over the site's index, in a panel across the top, to the last result. With no search on the
+// site, or a host that declines it, nothing.
 function Search({ website, labels }) {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
-  const { query, results, isLoading, isEnabled } = useSearch(website)
+  const { query, results, isLoading, error, next, more, isEnabled } = useSearch(website)
   const input = useRef(null)
+  const panel = useRef(null)
+  const end = useRef(null)
   useEffect(() => {
     if (open) input.current?.focus()
   }, [open])
+  // The end of the list, as it comes near, asks for the results after it. Where they couldn't be had, it
+  // asks again when it comes near again.
+  useEffect(() => {
+    if (!end.current) return
+    const watch = new IntersectionObserver(([entry]) => entry.isIntersecting && more(), { root: panel.current, rootMargin: '200px' })
+    watch.observe(end.current)
+    return () => watch.disconnect()
+  }, [open, next, results.length, more])
   if (!isEnabled) return null
   const close = () => {
     setOpen(false)
@@ -261,7 +274,7 @@ function Search({ website, labels }) {
       </button>
       {open ? (
         <Overlay onClose={close}>
-          <div role="dialog" aria-modal="true" aria-label={labels.search} className="context-dark fixed inset-x-0 top-0 z-50 max-h-[85vh] overflow-y-auto border-b border-border bg-section">
+          <div ref={panel} role="dialog" aria-modal="true" aria-label={labels.search} className="context-dark fixed inset-x-0 top-0 z-50 max-h-[85vh] overflow-y-auto border-b border-border bg-section">
             <div className="fit-wrap py-6">
               <div className="flex items-center gap-3">
                 <Glyph name="search" size={22} className="text-subtle" />
@@ -271,7 +284,7 @@ function Search({ website, labels }) {
                   value={text}
                   onChange={(event) => {
                     setText(event.target.value)
-                    query(event.target.value)
+                    query(event.target.value, PART)
                   }}
                   placeholder={labels.searchPlaceholder}
                   aria-label={labels.searchPlaceholder}
@@ -292,7 +305,10 @@ function Search({ website, labels }) {
                       </Link>
                     </li>
                   ))}
-                  {!isLoading && results.length === 0 ? <li className="fit-copy py-6">{fill(labels.noResults, { query: text.trim() })}</li> : null}
+                  {next ? <li ref={end} role="presentation" className="h-10" /> : null}
+                  {!isLoading && results.length === 0 ? (
+                    <li className="fit-copy py-6">{error ? labels.searchFailed : fill(labels.noResults, { query: text.trim() })}</li>
+                  ) : null}
                 </ul>
               ) : null}
             </div>
