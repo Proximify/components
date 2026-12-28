@@ -12,7 +12,8 @@ const read = (path) => readFileSync(at(path), 'utf8')
 const readme = read('README.md')
 const { vars, backgrounds } = await import(at('index.js'))
 const types = {}
-for (const name of readdirSync(at('sections'))) {
+// Each type is a directory. A system may leave a file of its own beside them, as macOS does.
+for (const { name } of readdirSync(at('sections'), { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
   types[name] = (await import(at(`sections/${name}/meta.js`))).default
 }
 
