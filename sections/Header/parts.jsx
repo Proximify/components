@@ -285,6 +285,8 @@ function Search({ website, labels }) {
                   onChange={(event) => {
                     setText(event.target.value)
                     query(event.target.value, PART)
+                    // What these words find is read from its top, wherever the list was.
+                    panel.current?.scrollTo(0, 0)
                   }}
                   placeholder={labels.searchPlaceholder}
                   aria-label={labels.searchPlaceholder}
