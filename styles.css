@@ -531,8 +531,18 @@ button:not(:disabled),
 }
 .fit-field::placeholder { color: var(--subtle); opacity: 1; }
 .fit-field:hover { border-color: color-mix(in oklch, var(--heading) 55%, transparent); }
-/* A list of choices opens on a click, like a button: it shows the hand (browsers default to the arrow). */
-select.fit-field { cursor: pointer; }
+/* A list of choices opens on a click, like a button: it shows the hand (browsers default to the arrow). It draws its own arrow,
+   since Safari gives a native one its own height, half of a field's. Two gradients, so that it has the colour of the words. */
+select.fit-field {
+  cursor: pointer;
+  appearance: none;
+  padding-inline-end: 2.4rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 1.15rem center, right 0.85rem center;
+  background-size: 0.31rem 0.31rem;
+  background-repeat: no-repeat;
+}
+select.fit-field:dir(rtl) { background-position: left 0.85rem center, left 1.15rem center; }
 .fit-field-label { display: block; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.9375rem; color: var(--heading); }
 
 /* ─── A numbered index ──────────────────────────────────────────────────────────
